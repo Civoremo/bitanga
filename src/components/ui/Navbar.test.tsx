@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ThemeProvider } from "next-themes";
 import { Navbar } from "./Navbar";
@@ -158,5 +158,68 @@ describe("Navbar", () => {
     const menu = container.querySelector("#mobile-menu") as HTMLElement;
     await user.click(within(menu).getByRole("link", { name: "Start a project" }));
     expect(container.querySelector("#mobile-menu")).toBeNull();
+  });
+
+  describe("when the viewport widens to the desktop layout", () => {
+    const originalMatchMedia = window.matchMedia;
+    const DESKTOP_QUERY = "(min-width: 1025px)";
+    let desktopListeners: Array<(event: MediaQueryListEvent) => void>;
+
+    beforeEach(() => {
+      desktopListeners = [];
+      window.matchMedia = ((query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: (
+          type: string,
+          listener: (event: MediaQueryListEvent) => void
+        ) => {
+          if (type === "change" && query === DESKTOP_QUERY) {
+            desktopListeners.push(listener);
+          }
+        },
+        removeEventListener: (
+          type: string,
+          listener: (event: MediaQueryListEvent) => void
+        ) => {
+          if (type === "change" && query === DESKTOP_QUERY) {
+            desktopListeners = desktopListeners.filter((l) => l !== listener);
+          }
+        },
+        dispatchEvent: vi.fn(),
+      })) as unknown as typeof window.matchMedia;
+    });
+
+    afterEach(() => {
+      window.matchMedia = originalMatchMedia;
+    });
+
+    it("closes the open mobile menu", async () => {
+      const user = userEvent.setup();
+      const { container } = renderNavbar();
+      const toggle = screen.getByRole("button", { name: /toggle menu/i });
+      await user.click(toggle);
+      expect(container.querySelector("#mobile-menu")).not.toBeNull();
+      expect(desktopListeners).toHaveLength(1);
+
+      act(() => {
+        for (const listener of desktopListeners) {
+          listener({ matches: true, media: DESKTOP_QUERY } as MediaQueryListEvent);
+        }
+      });
+
+      expect(container.querySelector("#mobile-menu")).toBeNull();
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("removes its listener on unmount", () => {
+      const { unmount } = renderNavbar();
+      expect(desktopListeners).toHaveLength(1);
+      unmount();
+      expect(desktopListeners).toHaveLength(0);
+    });
   });
 });

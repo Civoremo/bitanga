@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navItems, site } from "@/lib/site";
 import { clamp01, useScrollVars } from "@/hooks/useScrollVars";
 import { ThemeSelector } from "./ThemeSelector";
@@ -15,6 +15,20 @@ import { ThemeSelector } from "./ThemeSelector";
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  // The mobile menu is hidden by CSS above 1024 px. Close it when the
+  // desktop layout starts matching so it does not reappear on narrowing.
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return;
+    }
+    const query = window.matchMedia("(min-width: 1025px)");
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
 
   function isActive(href: string) {
     if (href === "/") return pathname === "/";
