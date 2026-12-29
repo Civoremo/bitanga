@@ -29,6 +29,9 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("All");
   // Slide the filter thumb only after a user choice.
   const [animate, setAnimate] = useState(false);
+  // Screen-reader message, set only from user actions so nothing is
+  // announced on first load.
+  const [announcement, setAnnouncement] = useState("");
   const name = useId();
 
   const visibleFor = (value: Filter) =>
@@ -43,25 +46,46 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
   );
   const current = projects[selected] ?? projects[0];
 
+  /** "Title, 4 of 6. Summary" — position within the given (filtered) list. */
+  const describe = (index: number, list: typeof visible) => {
+    const project = projects[index];
+    const at = list.findIndex((entry) => entry.index === index);
+    return `${project.title}, ${at + 1} of ${list.length}. ${project.summary}`;
+  };
+
+  const select = (index: number) => {
+    if (index === selected) return;
+    setSelected(index);
+    setAnnouncement(describe(index, visible));
+  };
+
   const chooseFilter = (value: Filter) => {
     setAnimate(true);
     setFilter(value);
     const next = visibleFor(value);
+    const count = `${next.length} ${next.length === 1 ? "project" : "projects"}.`;
     if (next.length && !next.some(({ index }) => index === selected)) {
+      // One message carries both the count and the new selection.
       setSelected(next[0].index);
+      setAnnouncement(`${count} ${describe(next[0].index, next)}`);
+    } else {
+      setAnnouncement(count);
     }
   };
 
   const step = (delta: number) => {
     if (!visible.length) return;
     const k = (position + delta + visible.length) % visible.length;
-    setSelected(visible[k].index);
+    select(visible[k].index);
   };
 
   if (!current) return null;
 
   return (
     <section aria-labelledby="work-title" className="work">
+      <p className="sr-only" aria-live="polite" data-testid="work-announcer">
+        {announcement}
+      </p>
       <div className="work-inner">
         <div className="work-head">
           <div className="work-head-copy">
@@ -120,7 +144,7 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
                       className={cn("wrow", on && "is-on")}
                       aria-pressed={on}
                       aria-controls={VIEWER_ID}
-                      onClick={() => setSelected(index)}
+                      onClick={() => select(index)}
                     >
                       <span className="wrow-mark" aria-hidden="true" />
                       <span className="wrow-no">{number(index)}</span>
@@ -159,9 +183,7 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
               />
             </div>
             <div className="wview-body">
-              <p className="wview-summary" aria-live="polite">
-                {current.summary}
-              </p>
+              <p className="wview-summary">{current.summary}</p>
               <ul className="wview-tags">
                 {current.tags.map((tag) => (
                   <li key={tag}>{tag}</li>
