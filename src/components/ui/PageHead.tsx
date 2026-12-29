@@ -30,6 +30,11 @@ type PageHeadProps = {
   breadcrumb?: ReactNode;
   /** Rendered after the intro (e.g. a call-to-action link). */
   children?: ReactNode;
+  /**
+   * Draw the blueprint grid behind the head (default). Pass `false` for a
+   * solid page colour so the intro keeps 7:1 contrast at every pixel.
+   */
+  grid?: boolean;
 };
 
 /**
@@ -43,9 +48,10 @@ export function PageHead({
   intro,
   breadcrumb,
   children,
+  grid = true,
 }: PageHeadProps) {
   return (
-    <section className="page-head blueprint">
+    <section className={grid ? "page-head blueprint" : "page-head"}>
       <div className="page-head-inner">
         {breadcrumb}
         <p className="page-eyebrow">

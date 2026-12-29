@@ -20,15 +20,13 @@ type Props = {
 };
 
 /**
- * Decorative project visual: the project's gradient under a blueprint grid,
- * corner screws and the project's initials. Static and `aria-hidden`; the
- * surrounding text names the project.
+ * Decorative project visual: a solid dark panel (the same in both themes)
+ * with corner screws, light initials and a thin accent stripe along the top
+ * edge in the project's first colour (`--accent`). The stripe carries no
+ * text. Static and `aria-hidden`; the surrounding text names the project.
  */
 export function ProjectVisual({ project, size = "hero", className }: Props) {
-  const style = {
-    "--from": project.gradient[0],
-    "--to": project.gradient[1],
-  } as CSSProperties;
+  const style = { "--accent": project.gradient[0] } as CSSProperties;
 
   return (
     <div

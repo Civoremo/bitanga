@@ -134,17 +134,19 @@ describe("SelectedWork", () => {
     expect(rows()[5]).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("shows the project's gradient visual, hidden from assistive tech", async () => {
+  it("shows the project's visual with its accent colour, hidden from assistive tech", async () => {
     const { user, rows, viewer } = setup();
     const visual = viewer.querySelector(".project-visual") as HTMLElement;
     expect(visual).toHaveAttribute("aria-hidden", "true");
     expect(visual).toHaveClass("project-visual-card");
     expect(visual).toHaveTextContent("A3C");
-    expect(visual.style.getPropertyValue("--from")).toBe(projects[0].gradient[0]);
+    expect(visual.style.getPropertyValue("--accent")).toBe(projects[0].gradient[0]);
+    expect(visual.style.getPropertyValue("--from")).toBe("");
+    expect(visual.style.getPropertyValue("--to")).toBe("");
 
     await user.click(rows()[3]);
     const next = viewer.querySelector(".project-visual") as HTMLElement;
     expect(next).toHaveTextContent("FDS");
-    expect(next.style.getPropertyValue("--to")).toBe(projects[3].gradient[1]);
+    expect(next.style.getPropertyValue("--accent")).toBe(projects[3].gradient[0]);
   });
 });

@@ -108,7 +108,9 @@ export function HomeHero() {
           </div>
 
           <fieldset className="layer-pick">
-            <legend className="layer-legend">Explore a layer</legend>
+            <legend className="layer-legend">
+              <span className="layer-legend-text">Explore a layer</span>
+            </legend>
             <div className="theme-plate layer-plate">
               <div className="layer-grid">
                 {pickerOrder.map((i) => {

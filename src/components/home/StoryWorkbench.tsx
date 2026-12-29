@@ -252,12 +252,14 @@ function SpecScene({ active }: { active: number }) {
         <span className="wb-kicker wb-gap-top rv" style={at(0.55)}>
           Flow
         </span>
-        {flow.map((step, i) => (
-          <div key={step} className="wb-flow rv" style={at(0.6 + i * 0.08)}>
-            <span className="wb-flow-step">{step}</span>
-            {i < flow.length - 1 ? <span className="wb-flow-arrow">↓</span> : null}
-          </div>
-        ))}
+        <div className="wb-flow-list">
+          {flow.map((step, i) => (
+            <div key={step} className="wb-flow rv" style={at(0.6 + i * 0.08)}>
+              <span className="wb-flow-step">{step}</span>
+              {i < flow.length - 1 ? <span className="wb-flow-arrow">↓</span> : null}
+            </div>
+          ))}
+        </div>
       </div>
     </Scene>
   );
