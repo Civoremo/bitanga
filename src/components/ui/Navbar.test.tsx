@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ThemeProvider } from "next-themes";
@@ -6,9 +6,14 @@ import { Navbar } from "./Navbar";
 import { navItems } from "@/lib/site";
 
 // Navbar reads the current path to mark the active link.
+const nav = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/",
+  usePathname: () => nav.pathname,
 }));
+
+afterEach(() => {
+  nav.pathname = "/";
+});
 
 function renderNavbar() {
   return render(
@@ -123,6 +128,20 @@ describe("Navbar", () => {
     await user.click(within(menu).getByRole("link", { name: "Work" }));
     expect(container.querySelector("#mobile-menu")).toBeNull();
     expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("renders a hidden scroll-progress bar as the last child of the header on Home", () => {
+    renderNavbar();
+    const header = screen.getByRole("banner");
+    const bar = screen.getByTestId("scroll-progress");
+    expect(bar).toHaveAttribute("aria-hidden", "true");
+    expect(header.lastElementChild).toBe(bar);
+  });
+
+  it("does not render the scroll-progress bar on other pages", () => {
+    nav.pathname = "/portfolio";
+    renderNavbar();
+    expect(screen.queryByTestId("scroll-progress")).toBeNull();
   });
 
   it("points both Start a project links at the contact footer and closes the menu", async () => {

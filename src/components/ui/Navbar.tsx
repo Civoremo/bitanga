@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { navItems, site } from "@/lib/site";
+import { clamp01, useScrollVars } from "@/hooks/useScrollVars";
 import { ThemeSelector } from "./ThemeSelector";
 
 /**
@@ -101,6 +102,32 @@ export function Navbar() {
           </a>
         </div>
       )}
+
+      {pathname === "/" && <ScrollProgress />}
     </header>
+  );
+}
+
+/**
+ * Home-only reading-progress bar. Updated through a ref once per animation
+ * frame; it is position feedback, not animation, so it also runs under
+ * reduced motion (without a transition).
+ */
+function ScrollProgress() {
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useScrollVars(({ viewportHeight }) => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const root = document.documentElement;
+    const range = root.scrollHeight - viewportHeight;
+    const progress = range > 0 ? clamp01(window.scrollY / range) : 0;
+    bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+  });
+
+  return (
+    <div className="scroll-progress" aria-hidden="true" data-testid="scroll-progress">
+      <div ref={barRef} className="scroll-progress-bar" />
+    </div>
   );
 }
