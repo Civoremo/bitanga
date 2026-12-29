@@ -833,7 +833,11 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
+  /* Solid dark panel in both themes. Initials #f4f6f8 on #161a20 are
+     16.1:1. Screws #8a939e on the panel are 5.6:1. The 6 px top stripe in
+     the project's first colour carries no text. */
   .project-visual {
+    --pv-screw: #8a939e;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -841,42 +845,37 @@
     border: 1px solid var(--edge);
     border-radius: 6px;
     overflow: hidden;
+    background-color: #161a20;
     background-image:
-      radial-gradient(circle at 12px 12px, var(--edge) 0 2.5px, transparent 3px),
+      linear-gradient(var(--accent), var(--accent)),
       radial-gradient(
-        circle at calc(100% - 12px) 12px,
-        var(--edge) 0 2.5px,
+        circle at 12px 18px,
+        var(--pv-screw) 0 2.5px,
+        transparent 3px
+      ),
+      radial-gradient(
+        circle at calc(100% - 12px) 18px,
+        var(--pv-screw) 0 2.5px,
         transparent 3px
       ),
       radial-gradient(
         circle at 12px calc(100% - 12px),
-        var(--edge) 0 2.5px,
+        var(--pv-screw) 0 2.5px,
         transparent 3px
       ),
       radial-gradient(
         circle at calc(100% - 12px) calc(100% - 12px),
-        var(--edge) 0 2.5px,
+        var(--pv-screw) 0 2.5px,
         transparent 3px
-      ),
-      linear-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
-      linear-gradient(135deg, var(--from), var(--to));
+      );
     background-size:
+      100% 6px,
       auto,
       auto,
       auto,
-      auto,
-      48px 48px,
-      48px 48px,
       auto;
-    background-position:
-      0 0,
-      0 0,
-      0 0,
-      0 0,
-      -1px -1px,
-      -1px -1px,
-      0 0;
+    background-repeat: no-repeat;
+    background-position: 0 0;
   }
   .project-visual-initials {
     font-family: var(--font-display), system-ui, sans-serif;
@@ -884,10 +883,7 @@
     font-size: 96px;
     line-height: 1;
     letter-spacing: -0.02em;
-    color: #ffffff;
-    text-shadow:
-      0 2px 0 rgba(0, 0, 0, 0.35),
-      0 6px 24px rgba(0, 0, 0, 0.35);
+    color: #f4f6f8;
   }
   .sheet {
     display: flex;
@@ -1722,6 +1718,14 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--mink);
+  }
+  /* Solid backing in the hero's base colour, so no grid line runs behind the
+     glyphs: --mink on --paper is 7.26:1 light, 7.99:1 dark. */
+  .layer-legend-text {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: var(--paper);
   }
   .layer-plate {
     display: inline-flex;
@@ -2794,6 +2798,18 @@
   .wb-gap-top {
     margin-top: 4px;
   }
+  /* Solid panel under the flow, so no grid line runs behind the arrows.
+     --ink on --panel is 17.2:1 light, 15.4:1 dark. */
+  .wb-flow-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    background: var(--panel);
+  }
   .wb-flow {
     display: flex;
     flex-direction: column;
@@ -2805,12 +2821,13 @@
     border: 1.5px solid var(--ink);
     border-radius: 4px;
     background: var(--panel);
+    color: var(--ink);
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 11px;
   }
   .wb-flow-arrow {
     margin-left: 14px;
-    color: var(--mink);
+    color: var(--ink);
     font-size: 12px;
     line-height: 1;
   }
@@ -3842,6 +3859,7 @@
     }
     .belt,
     .wb,
+    .wb-flow-list,
     .chap-chip,
     .story-play-btn,
     .wview,
