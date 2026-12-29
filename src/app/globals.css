@@ -23,7 +23,7 @@
     --paper: #edf0f2;
     --panel: #f8f9fa;
     --ink: #12161c;
-    --mink: #454f5c; /* darkened from #4a5563 for 7:1 on --paper */
+    --mink: #3b4450; /* 8.62:1 on --paper, 9.36:1 on --panel */
     --rule: #c9ced5;
     --edge: #5b636d;
     --amber: #f59e0b;
@@ -45,7 +45,7 @@
     --paper: #0d1014;
     --panel: #161a20;
     --ink: #eef1f4;
-    --mink: #9ea9b5; /* lightened from #9aa5b1 for 7:1 on --panel */
+    --mink: #adb6c0; /* 9.29:1 on --paper, 8.50:1 on --panel */
     --rule: #2c333b;
     --edge: #8a939e;
     --amber: #fbbf24;
@@ -1720,7 +1720,7 @@
     color: var(--mink);
   }
   /* Solid backing in the hero's base colour, so no grid line runs behind the
-     glyphs: --mink on --paper is 7.26:1 light, 7.99:1 dark. */
+     glyphs: --mink on --paper is 8.62:1 light, 9.29:1 dark. */
   .layer-legend-text {
     display: inline-block;
     padding: 2px 8px;
