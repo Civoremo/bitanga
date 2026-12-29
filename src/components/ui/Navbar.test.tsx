@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ThemeProvider } from "next-themes";
 import { Navbar } from "./Navbar";
@@ -18,12 +18,19 @@ function renderNavbar() {
   );
 }
 
+/** True when `a` comes before `b` in document order. */
+function precedes(a: Node, b: Node) {
+  return Boolean(
+    a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+  );
+}
+
 describe("Navbar", () => {
   it("renders a link for every nav item", () => {
     renderNavbar();
     for (const item of navItems) {
-      // Links appear in both desktop and (hidden) mobile menus is not rendered
-      // until opened, so there should be exactly one of each here.
+      // The mobile menu is not rendered until opened, so there should be
+      // exactly one of each here.
       expect(
         screen.getByRole("link", { name: item.label })
       ).toBeInTheDocument();
@@ -36,17 +43,85 @@ describe("Navbar", () => {
     expect(home).toHaveAttribute("aria-current", "page");
   });
 
+  it("links the wordmark to the home page with the name Bitanga", () => {
+    renderNavbar();
+    const brand = screen.getByRole("link", { name: "Bitanga" });
+    expect(brand).toHaveAttribute("href", "/");
+  });
+
+  it("places the theme selector in the nav between the links and the CTA", () => {
+    renderNavbar();
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+    const selector = within(nav).getByRole("group", { name: "Theme" });
+    const lastLink = within(nav).getByRole("link", {
+      name: navItems[navItems.length - 1].label,
+    });
+    const cta = within(nav).getByRole("link", { name: "Start a project" });
+
+    expect(precedes(lastLink, selector)).toBe(true);
+    expect(precedes(selector, cta)).toBe(true);
+    expect(cta).toHaveAttribute("href", "/services");
+
+    // No theme control outside the header.
+    const header = screen.getByRole("banner");
+    for (const group of screen.getAllByRole("group", { name: "Theme" })) {
+      expect(header).toContainElement(group);
+    }
+    expect(document.querySelector("[aria-pressed]")).toBeNull();
+  });
+
   it("opens the mobile menu when the toggle is pressed", async () => {
     const user = userEvent.setup();
     renderNavbar();
 
     const toggle = screen.getByRole("button", { name: /toggle menu/i });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveAttribute("aria-controls", "mobile-menu");
 
     await user.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
 
     // Mobile menu duplicates the nav links, so each label now appears twice.
     expect(screen.getAllByRole("link", { name: "Home" })).toHaveLength(2);
+  });
+
+  it("shows links, a Theme group and the CTA in the menu, in order", async () => {
+    const user = userEvent.setup();
+    const { container } = renderNavbar();
+    await user.click(screen.getByRole("button", { name: /toggle menu/i }));
+
+    const menu = container.querySelector("#mobile-menu") as HTMLElement;
+    expect(menu).not.toBeNull();
+
+    const links = within(menu).getAllByRole("link");
+    expect(links.map((l) => l.textContent)).toEqual([
+      ...navItems.map((item) => item.label),
+      "Start a project",
+    ]);
+    const group = within(menu).getByRole("group", { name: "Theme" });
+    const cta = within(menu).getByRole("link", { name: "Start a project" });
+    expect(cta).toHaveAttribute("href", "/services");
+
+    expect(precedes(links[navItems.length - 1], group)).toBe(true);
+    expect(precedes(group, cta)).toBe(true);
+    expect(screen.getAllByRole("group", { name: "Theme" })).toHaveLength(2);
+  });
+
+  it("keeps the menu open when choosing a theme and closes it on link click", async () => {
+    const user = userEvent.setup();
+    const { container } = renderNavbar();
+    const toggle = screen.getByRole("button", { name: /toggle menu/i });
+    await user.click(toggle);
+
+    const menu = container.querySelector("#mobile-menu") as HTMLElement;
+    await user.click(within(menu).getByRole("radio", { name: "Dark" }));
+    expect(container.querySelector("#mobile-menu")).not.toBeNull();
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+
+    // jsdom cannot navigate; stop the real navigation but keep React handlers.
+    menu.addEventListener("click", (event) => event.preventDefault());
+    await user.click(within(menu).getByRole("link", { name: "Work" }));
+    expect(container.querySelector("#mobile-menu")).toBeNull();
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 });
