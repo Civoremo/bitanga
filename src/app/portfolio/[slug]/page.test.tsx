@@ -66,6 +66,16 @@ describe("project detail page", () => {
     }
   });
 
+  it("shows the project's gradient visual, hidden from assistive tech", async () => {
+    const { container } = await renderProject("aurora-configurator");
+    const visual = container.querySelector(".project-visual") as HTMLElement;
+    expect(visual).toHaveAttribute("aria-hidden", "true");
+    expect(visual).not.toHaveClass("project-visual-card");
+    expect(visual).toHaveTextContent("A3C");
+    expect(visual.style.getPropertyValue("--from")).toBe(projects[0].gradient[0]);
+    expect(visual.style.getPropertyValue("--to")).toBe(projects[0].gradient[1]);
+  });
+
   it("links to previous and next projects, wrapping around", async () => {
     await renderProject("aurora-configurator");
     const pager = screen.getByRole("navigation", { name: "More projects" });

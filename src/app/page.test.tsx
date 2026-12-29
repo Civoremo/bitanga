@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import HomePage from "./page";
 import { metadata } from "./layout";
-import { stackItems, teamPoints } from "@/lib/home";
+import { stackItems, storyChapters, teamPoints } from "@/lib/home";
 import { layers } from "@/lib/services";
 
 // layout.tsx loads next/font, which only works inside the Next build.
@@ -165,12 +165,60 @@ describe("Home page", () => {
     ).toBeInTheDocument();
   });
 
-  it("registers no pointermove listeners", () => {
+  it("places the story and Selected work between the manifesto and team", () => {
+    const { container } = render(<HomePage />);
+    const names = Array.from(container.querySelectorAll("section")).map(
+      (s) =>
+        s.getAttribute("aria-label") ??
+        document.getElementById(s.getAttribute("aria-labelledby") ?? "")
+          ?.textContent ??
+        (s.querySelector("h1") ? "hero" : "")
+    );
+    expect(names).toEqual([
+      "hero",
+      "Stack",
+      "How we think",
+      "Follow one feature from a spec to production",
+      "Projects that blend craft and engineering",
+      "A project your team understands, and can keep building",
+    ]);
+  });
+
+  it("gives the hero's #story link a target with five chapters", () => {
+    render(<HomePage />);
+    const link = screen.getByRole("link", {
+      name: /See how a project gets built/,
+    });
+    const target = document.querySelector(
+      link.getAttribute("href") as string
+    ) as HTMLElement;
+    expect(target).not.toBeNull();
+    expect(
+      within(target).getByRole("heading", {
+        level: 2,
+        name: "Follow one feature from a spec to production",
+      })
+    ).toBeInTheDocument();
+    expect(
+      within(target)
+        .getAllByRole("heading", { level: 3 })
+        .map((h) => h.textContent)
+    ).toEqual(storyChapters.map((c) => c.title));
+  });
+
+  it("lists all six projects in Selected work", () => {
+    render(<HomePage />);
+    const list = screen.getByRole("list", { name: "Projects" });
+    expect(within(list).getAllByRole("button")).toHaveLength(6);
+  });
+
+  it("registers no pointer move or enter listeners", () => {
     const targets: EventTarget[] = [];
     const original = EventTarget.prototype.addEventListener;
     vi.spyOn(EventTarget.prototype, "addEventListener").mockImplementation(
       function (this: EventTarget, type, listener, options) {
-        if (type === "pointermove") targets.push(this);
+        if (/^(pointermove|pointerenter|pointerover|mouseenter|mouseover|mousemove)$/.test(type))
+          targets.push(this);
         return original.call(this, type, listener, options);
       }
     );
