@@ -3768,22 +3768,6 @@
     }
   }
 
-  /* Not on the board: on short screens the panel and viewer scroll away
-     instead of sticking, so they never cover the content (WCAG 2.4.11). */
-  @media (max-width: 900px) and (max-height: 760px) {
-    .story-panel {
-      position: static;
-    }
-  }
-  @media (max-width: 1024px) and (max-height: 760px) {
-    .wview {
-      position: static;
-    }
-    .wrow {
-      scroll-margin-top: 0;
-    }
-  }
-
   @media (max-width: 640px) {
     .story-inner,
     .work-inner {
@@ -3831,6 +3815,23 @@
     }
     .wart {
       height: 190px;
+    }
+  }
+
+  /* Not on the board: on short screens the panel and viewer scroll away
+     instead of sticking, so they never cover the content (WCAG 2.4.11).
+     Kept after every width-only rule so these values win at all widths. */
+  @media (max-width: 900px) and (max-height: 760px) {
+    .story-panel {
+      position: static;
+    }
+  }
+  @media (max-width: 1024px) and (max-height: 760px) {
+    .wview {
+      position: static;
+    }
+    .wrow {
+      scroll-margin-top: 0;
     }
   }
 
