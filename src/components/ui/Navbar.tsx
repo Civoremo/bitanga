@@ -18,14 +18,17 @@ export function Navbar() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Escape closes the open mobile menu from anywhere inside it and returns
+  // Escape closes the open mobile menu from anywhere inside it, or from the
+  // menu button itself (focus stays there right after opening), and returns
   // focus to the menu button.
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      const menu = menuRef.current;
-      if (!menu || !menu.contains(document.activeElement)) return;
+      const active = document.activeElement;
+      const onToggle = active !== null && active === toggleRef.current;
+      const inMenu = menuRef.current?.contains(active) ?? false;
+      if (!onToggle && !inMenu) return;
       event.preventDefault();
       setOpen(false);
       toggleRef.current?.focus();
