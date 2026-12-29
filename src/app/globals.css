@@ -784,6 +784,7 @@
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 13px;
     color: var(--mink);
+    white-space: nowrap;
   }
   .reg th.register-project {
     font-weight: 400;
