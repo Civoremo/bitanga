@@ -166,6 +166,16 @@ describe("Navbar", () => {
       expect(toggle).toHaveFocus();
     });
 
+    it("closes the menu when focus is still on the menu button after opening", async () => {
+      const { user, toggle, container } = await openMenu();
+      expect(toggle).toHaveFocus();
+      expect(toggle).toHaveAttribute("aria-expanded", "true");
+      await user.keyboard("{Escape}");
+      expect(container.querySelector("#mobile-menu")).toBeNull();
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      expect(toggle).toHaveFocus();
+    });
+
     it("does nothing when the menu is closed", async () => {
       const user = userEvent.setup();
       const { container } = renderNavbar();
