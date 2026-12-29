@@ -1,8 +1,8 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/ui/PageHead";
+import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import {
   adjacentProjects,
   getProject,
@@ -25,16 +25,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: project.title, description: project.summary };
 }
 
-/** Up to three initials for the decorative visual, e.g. "A3C". */
-function initials(title: string) {
-  return title
-    .split(/\s+/)
-    .map((word) => word.charAt(0))
-    .join("")
-    .slice(0, 3)
-    .toUpperCase();
-}
-
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
@@ -43,10 +33,6 @@ export default async function ProjectPage({ params }: Props) {
 
   const code = projectCode(projects.indexOf(project));
   const { previous, next } = adjacent;
-  const visualStyle = {
-    "--from": project.gradient[0],
-    "--to": project.gradient[1],
-  } as CSSProperties;
 
   return (
     <>
@@ -72,9 +58,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <div className="page-body">
         <div className="detail-grid">
-          <div className="detail-visual" style={visualStyle} aria-hidden="true">
-            <span className="detail-initials">{initials(project.title)}</span>
-          </div>
+          <ProjectVisual project={project} />
 
           <section className="sheet" aria-labelledby="spec-sheet-title">
             <h2 id="spec-sheet-title" className="sheet-title">

@@ -1,0 +1,150 @@
+import { describe, it, expect } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { SelectedWork } from "./SelectedWork";
+import { projects } from "@/lib/projects";
+
+function setup() {
+  const user = userEvent.setup();
+  render(<SelectedWork projects={projects} />);
+  const list = screen.getByRole("list", { name: "Projects" });
+  const rows = () => within(list).getAllByRole("button");
+  const viewer = document.getElementById("work-viewer") as HTMLElement;
+  const filter = screen.getByRole("group", {
+    name: "Filter projects by category",
+  });
+  return { user, rows, viewer, filter };
+}
+
+function pressed(rows: HTMLElement[]) {
+  return rows.filter((r) => r.getAttribute("aria-pressed") === "true");
+}
+
+describe("SelectedWork", () => {
+  it("renders the heading, a five-way filter and six project buttons", () => {
+    const { rows, filter } = setup();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: "Projects that blend craft and engineering",
+      })
+    ).toBeInTheDocument();
+
+    const radios = within(filter).getAllByRole("radio");
+    expect(radios.map((r) => r.getAttribute("value"))).toEqual([
+      "All",
+      "Web",
+      "3D / WebGL",
+      "Product",
+      "Brand",
+    ]);
+    expect(within(filter).getByRole("radio", { name: "All" })).toBeChecked();
+
+    expect(rows()).toHaveLength(6);
+    expect(rows()[0]).toHaveAttribute("aria-pressed", "true");
+    expect(pressed(rows())).toHaveLength(1);
+    for (const row of rows()) {
+      expect(row).toHaveAttribute("aria-controls", "work-viewer");
+    }
+    expect(screen.getByText("Select a project to preview it")).toBeInTheDocument();
+  });
+
+  it("selects a project on click and updates the viewer", async () => {
+    const { user, rows, viewer } = setup();
+    await user.click(rows()[2]);
+    expect(rows()[2]).toHaveAttribute("aria-pressed", "true");
+    expect(rows()[0]).toHaveAttribute("aria-pressed", "false");
+
+    expect(
+      within(viewer).getByText("Case 03 · Nebula Immersive Brand Site")
+    ).toBeInTheDocument();
+    expect(within(viewer).getByText("Brand · 2024")).toBeInTheDocument();
+
+    const summary = within(viewer).getByText(projects[2].summary);
+    expect(summary).toHaveAttribute("aria-live", "polite");
+
+    const link = within(viewer).getByRole("link", {
+      name: /Read the case study.*Nebula Immersive Brand Site/,
+    });
+    expect(link).toHaveAttribute("href", "/portfolio/nebula-brand");
+  });
+
+  it("selects with the keyboard and ignores hover", async () => {
+    const { user, rows } = setup();
+    await user.hover(rows()[4]);
+    expect(rows()[0]).toHaveAttribute("aria-pressed", "true");
+
+    rows()[1].focus();
+    await user.keyboard("{Enter}");
+    expect(rows()[1]).toHaveAttribute("aria-pressed", "true");
+    rows()[3].focus();
+    await user.keyboard(" ");
+    expect(rows()[3]).toHaveAttribute("aria-pressed", "true");
+    expect(pressed(rows())).toHaveLength(1);
+  });
+
+  it("filters to Brand, selecting the only row and keeping it on next/previous", async () => {
+    const { user, rows, viewer, filter } = setup();
+    await user.click(within(filter).getByRole("radio", { name: "Brand" }));
+    expect(rows()).toHaveLength(1);
+    expect(rows()[0]).toHaveAttribute("aria-pressed", "true");
+    expect(rows()[0]).toHaveTextContent("Nebula Immersive Brand Site");
+
+    await user.click(within(viewer).getByRole("button", { name: "Next project" }));
+    expect(rows()[0]).toHaveAttribute("aria-pressed", "true");
+    await user.click(
+      within(viewer).getByRole("button", { name: "Previous project" })
+    );
+    expect(rows()[0]).toHaveAttribute("aria-pressed", "true");
+    expect(within(viewer).getByText("1 / 1")).toBeInTheDocument();
+  });
+
+  it("cycles within the filtered list and wraps around", async () => {
+    const { user, rows, viewer, filter } = setup();
+    await user.click(within(filter).getByRole("radio", { name: "Web" }));
+    expect(rows().map((r) => r.querySelector(".wrow-title")?.textContent)).toEqual([
+      "Meridian Data Canvas",
+      "Pulse Realtime Dashboard",
+    ]);
+    expect(rows()[0]).toHaveAttribute("aria-pressed", "true");
+    expect(within(viewer).getByText("1 / 2")).toBeInTheDocument();
+
+    const next = within(viewer).getByRole("button", { name: "Next project" });
+    await user.click(next);
+    expect(rows()[1]).toHaveAttribute("aria-pressed", "true");
+    expect(within(viewer).getByText("2 / 2")).toBeInTheDocument();
+    await user.click(next);
+    expect(rows()[0]).toHaveAttribute("aria-pressed", "true");
+    expect(
+      within(viewer).getByText("Case 02 · Meridian Data Canvas")
+    ).toBeInTheDocument();
+
+    await user.click(
+      within(viewer).getByRole("button", { name: "Previous project" })
+    );
+    expect(rows()[1]).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("keeps the selection when the filter still shows it", async () => {
+    const { user, rows, filter } = setup();
+    await user.click(rows()[5]); // Pulse (Web)
+    await user.click(within(filter).getByRole("radio", { name: "Web" }));
+    expect(rows()[1]).toHaveAttribute("aria-pressed", "true");
+    await user.click(within(filter).getByRole("radio", { name: "All" }));
+    expect(rows()[5]).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("shows the project's gradient visual, hidden from assistive tech", async () => {
+    const { user, rows, viewer } = setup();
+    const visual = viewer.querySelector(".project-visual") as HTMLElement;
+    expect(visual).toHaveAttribute("aria-hidden", "true");
+    expect(visual).toHaveClass("project-visual-card");
+    expect(visual).toHaveTextContent("A3C");
+    expect(visual.style.getPropertyValue("--from")).toBe(projects[0].gradient[0]);
+
+    await user.click(rows()[3]);
+    const next = viewer.querySelector(".project-visual") as HTMLElement;
+    expect(next).toHaveTextContent("FDS");
+    expect(next.style.getPropertyValue("--to")).toBe(projects[3].gradient[1]);
+  });
+});
