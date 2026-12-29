@@ -15,6 +15,24 @@ import { ThemeSelector } from "./ThemeSelector";
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Escape closes the open mobile menu from anywhere inside it and returns
+  // focus to the menu button.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const menu = menuRef.current;
+      if (!menu || !menu.contains(document.activeElement)) return;
+      event.preventDefault();
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   // The mobile menu is hidden by CSS above 1024 px. Close it when the
   // desktop layout starts matching so it does not reappear on narrowing.
@@ -66,6 +84,7 @@ export function Navbar() {
         </div>
 
         <button
+          ref={toggleRef}
           type="button"
           className="nav-toggle"
           aria-label="Toggle menu"
@@ -92,7 +111,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="nav-mobile">
+        <div id="mobile-menu" className="nav-mobile" ref={menuRef}>
           <div className="nav-mobile-links">
             {navItems.map((item) => (
               <Link

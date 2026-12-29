@@ -61,7 +61,7 @@ describe("SelectedWork", () => {
     expect(within(viewer).getByText("Brand · 2024")).toBeInTheDocument();
 
     const summary = within(viewer).getByText(projects[2].summary);
-    expect(summary).toHaveAttribute("aria-live", "polite");
+    expect(summary).not.toHaveAttribute("aria-live");
 
     const link = within(viewer).getByRole("link", {
       name: /Read the case study.*Nebula Immersive Brand Site/,
@@ -132,6 +132,60 @@ describe("SelectedWork", () => {
     expect(rows()[1]).toHaveAttribute("aria-pressed", "true");
     await user.click(within(filter).getByRole("radio", { name: "All" }));
     expect(rows()[5]).toHaveAttribute("aria-pressed", "true");
+  });
+
+  describe("screen-reader announcements", () => {
+    const announcer = () => screen.getByTestId("work-announcer");
+    const line = (index: number, at: number, of: number) =>
+      `${projects[index].title}, ${at} of ${of}. ${projects[index].summary}`;
+
+    it("has one polite live region that is empty on first load", () => {
+      const { viewer } = setup();
+      expect(announcer()).toHaveAttribute("aria-live", "polite");
+      expect(announcer()).toHaveClass("sr-only");
+      expect(announcer()).toBeEmptyDOMElement();
+      expect(document.querySelectorAll("[aria-live]")).toHaveLength(1);
+      expect(viewer.querySelector("[aria-live]")).toBeNull();
+    });
+
+    it("announces name, position and summary when a row is selected", async () => {
+      const { user, rows } = setup();
+      await user.click(rows()[3]);
+      expect(announcer()).toHaveTextContent(line(3, 4, 6));
+      expect(projects[3].title).toBe("Forge Design System");
+    });
+
+    it("does not re-announce when the selected row is pressed again", async () => {
+      const { user, rows } = setup();
+      await user.click(rows()[0]);
+      expect(announcer()).toBeEmptyDOMElement();
+    });
+
+    it("announces on Previous/Next with the position in the current filter", async () => {
+      const { user, viewer, filter } = setup();
+      await user.click(within(filter).getByRole("radio", { name: "Web" }));
+      await user.click(within(viewer).getByRole("button", { name: "Next project" }));
+      expect(announcer()).toHaveTextContent(line(5, 2, 2));
+      await user.click(
+        within(viewer).getByRole("button", { name: "Previous project" })
+      );
+      expect(announcer()).toHaveTextContent(line(1, 1, 2));
+    });
+
+    it("combines the count and the new selection into one message when the filter moves it", async () => {
+      const { user, filter } = setup();
+      await user.click(within(filter).getByRole("radio", { name: "Brand" }));
+      expect(announcer().textContent).toBe(`1 project. ${line(2, 1, 1)}`);
+    });
+
+    it("announces only the count when the filter keeps the selection", async () => {
+      const { user, rows, filter } = setup();
+      await user.click(rows()[5]); // Pulse (Web)
+      await user.click(within(filter).getByRole("radio", { name: "Web" }));
+      expect(announcer().textContent).toBe("2 projects.");
+      await user.click(within(filter).getByRole("radio", { name: "All" }));
+      expect(announcer().textContent).toBe("6 projects.");
+    });
   });
 
   it("shows the project's visual with its accent colour, hidden from assistive tech", async () => {

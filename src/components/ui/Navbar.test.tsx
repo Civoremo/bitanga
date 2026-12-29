@@ -130,6 +130,54 @@ describe("Navbar", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
+  describe("Escape in the mobile menu", () => {
+    async function openMenu() {
+      const user = userEvent.setup();
+      const utils = renderNavbar();
+      const toggle = screen.getByRole("button", { name: /toggle menu/i });
+      await user.click(toggle);
+      const menu = utils.container.querySelector("#mobile-menu") as HTMLElement;
+      return { user, toggle, menu, container: utils.container };
+    }
+
+    it("closes the menu from a link and returns focus to the menu button", async () => {
+      const { user, toggle, menu, container } = await openMenu();
+      within(menu).getByRole("link", { name: "Work" }).focus();
+      await user.keyboard("{Escape}");
+      expect(container.querySelector("#mobile-menu")).toBeNull();
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      expect(toggle).toHaveFocus();
+    });
+
+    it("closes the menu from a theme radio", async () => {
+      const { user, toggle, menu, container } = await openMenu();
+      within(menu).getByRole("radio", { name: "Dark" }).focus();
+      await user.keyboard("{Escape}");
+      expect(container.querySelector("#mobile-menu")).toBeNull();
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      expect(toggle).toHaveFocus();
+    });
+
+    it("closes the menu from the Start a project link", async () => {
+      const { user, toggle, menu, container } = await openMenu();
+      within(menu).getByRole("link", { name: "Start a project" }).focus();
+      await user.keyboard("{Escape}");
+      expect(container.querySelector("#mobile-menu")).toBeNull();
+      expect(toggle).toHaveFocus();
+    });
+
+    it("does nothing when the menu is closed", async () => {
+      const user = userEvent.setup();
+      const { container } = renderNavbar();
+      const toggle = screen.getByRole("button", { name: /toggle menu/i });
+      toggle.focus();
+      await user.keyboard("{Escape}");
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      expect(container.querySelector("#mobile-menu")).toBeNull();
+      expect(toggle).toHaveFocus();
+    });
+  });
+
   it("renders a hidden scroll-progress bar as the last child of the header on Home", () => {
     renderNavbar();
     const header = screen.getByRole("banner");
