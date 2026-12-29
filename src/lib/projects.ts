@@ -1,9 +1,19 @@
+/** Project categories, in the order the Work filter shows them. */
+export const projectCategories = [
+  "Web",
+  "3D / WebGL",
+  "Product",
+  "Brand",
+] as const;
+
+export type ProjectCategory = (typeof projectCategories)[number];
+
 export type Project = {
   slug: string;
   title: string;
   client: string;
   year: number;
-  category: "Web" | "3D / WebGL" | "Product" | "Brand";
+  category: ProjectCategory;
   summary: string;
   tags: string[];
   /** Accent gradient used for the project card canvas/placeholder. */
@@ -91,4 +101,22 @@ export const featuredProjects = projects.filter((p) => p.featured);
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
+}
+
+/** Register number for a 0-based index: `projectCode(0)` is `PRJ-01`. */
+export function projectCode(index: number): string {
+  return `PRJ-${String(index + 1).padStart(2, "0")}`;
+}
+
+/** Previous and next projects in register order, wrapping at both ends. */
+export function adjacentProjects(
+  slug: string
+): { previous: Project; next: Project } | undefined {
+  const index = projects.findIndex((p) => p.slug === slug);
+  if (index < 0) return undefined;
+  const count = projects.length;
+  return {
+    previous: projects[(index - 1 + count) % count],
+    next: projects[(index + 1) % count],
+  };
 }

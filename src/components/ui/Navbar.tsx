@@ -45,9 +45,9 @@ export function Navbar() {
 
         <div className="nav-cluster">
           <ThemeSelector size="default" legend="hidden" />
-          <Link href="/services" className="nav-cta">
+          <a href="#contact" className="nav-cta">
             Start a project
-          </Link>
+          </a>
         </div>
 
         <button
@@ -92,13 +92,13 @@ export function Navbar() {
             ))}
           </div>
           <ThemeSelector size="large" legend="visible" />
-          <Link
-            href="/services"
+          <a
+            href="#contact"
             className="nav-cta nav-cta-block"
             onClick={() => setOpen(false)}
           >
             Start a project
-          </Link>
+          </a>
         </div>
       )}
     </header>

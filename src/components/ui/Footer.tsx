@@ -1,91 +1,42 @@
-import Link from "next/link";
-import { navItems, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
+const socialLinks = [
+  { label: "GitHub", href: site.social.github },
+  { label: "LinkedIn", href: site.social.linkedin },
+  { label: "X", href: site.social.x },
+] as const;
+
+/**
+ * Contact footer on every page. It is dark in both themes, so it sets its
+ * own focus and hover colours (`.site-footer` in `globals.css`).
+ * "Start a project" in the header links here via `#contact`.
+ */
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-border">
-      <div className="container-page flex flex-col gap-8 py-12 sm:flex-row sm:items-start sm:justify-between">
-        <div className="max-w-sm">
-          <p className="font-display text-lg font-bold">
-            {site.name}
-            <span className="text-accent">.</span>
-          </p>
-          <p className="mt-2 text-sm text-muted-foreground">{site.tagline}</p>
-          <a
-            href={`mailto:${site.email}`}
-            className="mt-4 inline-block text-sm font-medium text-foreground underline-offset-4 hover:underline"
-          >
+    <footer id="contact" className="site-footer">
+      <div className="footer-inner">
+        <div className="footer-top">
+          <div className="footer-copy">
+            <p className="footer-eyebrow">Contact</p>
+            <h2 className="footer-title">Hiring, or have a project in mind?</h2>
+            <p className="footer-lede">
+              Recruiters and clients reach the same inbox.
+            </p>
+          </div>
+          <a href={`mailto:${site.email}`} className="footer-email">
             {site.email}
           </a>
         </div>
 
-        <div className="flex gap-12">
-          <nav aria-label="Footer">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Explore
-            </p>
-            <ul className="mt-3 space-y-2">
-              {navItems.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Connect
-            </p>
-            <ul className="mt-3 space-y-2">
-              <li>
-                <a
-                  href={site.social.github}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  GitHub
-                </a>
+        <div className="footer-bottom">
+          <p>&copy; {site.name}</p>
+          <ul className="footer-social" aria-label="Social">
+            {socialLinks.map((link) => (
+              <li key={link.label}>
+                <a href={link.href}>{link.label}</a>
               </li>
-              <li>
-                <a
-                  href={site.social.linkedin}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.social.x}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  X
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div className="border-t border-border">
-        <div className="container-page flex h-14 items-center justify-between text-xs text-muted-foreground">
-          <p>
-            &copy; {year} {site.name}. All rights reserved.
-          </p>
-          <p className="font-mono">Built with Next.js &amp; Three.js</p>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

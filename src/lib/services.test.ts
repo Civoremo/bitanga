@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { services, getService } from "./services";
+import { services, getService, process } from "./services";
 
 describe("services data", () => {
   it("has unique slugs", () => {
@@ -29,5 +29,19 @@ describe("getService", () => {
 
   it("returns undefined for an unknown slug", () => {
     expect(getService("nope")).toBeUndefined();
+  });
+});
+
+describe("process", () => {
+  it("has the four stages in order", () => {
+    expect(process.map((stage) => [stage.step, stage.title])).toEqual([
+      ["Stage 01", "Discover"],
+      ["Stage 02", "Design"],
+      ["Stage 03", "Build"],
+      ["Stage 04", "Launch & evolve"],
+    ]);
+    for (const stage of process) {
+      expect(stage.description.length).toBeGreaterThan(0);
+    }
   });
 });

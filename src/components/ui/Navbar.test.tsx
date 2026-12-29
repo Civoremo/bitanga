@@ -60,7 +60,7 @@ describe("Navbar", () => {
 
     expect(precedes(lastLink, selector)).toBe(true);
     expect(precedes(selector, cta)).toBe(true);
-    expect(cta).toHaveAttribute("href", "/services");
+    expect(cta).toHaveAttribute("href", "#contact");
 
     // No theme control outside the header.
     const header = screen.getByRole("banner");
@@ -100,7 +100,7 @@ describe("Navbar", () => {
     ]);
     const group = within(menu).getByRole("group", { name: "Theme" });
     const cta = within(menu).getByRole("link", { name: "Start a project" });
-    expect(cta).toHaveAttribute("href", "/services");
+    expect(cta).toHaveAttribute("href", "#contact");
 
     expect(precedes(links[navItems.length - 1], group)).toBe(true);
     expect(precedes(group, cta)).toBe(true);
@@ -123,5 +123,21 @@ describe("Navbar", () => {
     await user.click(within(menu).getByRole("link", { name: "Work" }));
     expect(container.querySelector("#mobile-menu")).toBeNull();
     expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("points both Start a project links at the contact footer and closes the menu", async () => {
+    const user = userEvent.setup();
+    const { container } = renderNavbar();
+    await user.click(screen.getByRole("button", { name: /toggle menu/i }));
+
+    const ctas = screen.getAllByRole("link", { name: "Start a project" });
+    expect(ctas).toHaveLength(2);
+    for (const cta of ctas) {
+      expect(cta).toHaveAttribute("href", "#contact");
+    }
+
+    const menu = container.querySelector("#mobile-menu") as HTMLElement;
+    await user.click(within(menu).getByRole("link", { name: "Start a project" }));
+    expect(container.querySelector("#mobile-menu")).toBeNull();
   });
 });
