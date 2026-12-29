@@ -8,17 +8,11 @@ function head(container: HTMLElement) {
 }
 
 describe("PageHead", () => {
-  it("draws the blueprint grid by default", () => {
+  it("never draws the blueprint grid", () => {
     const { container } = render(
       <PageHead tag="Services" caption="Four modules" title="Services" />
     );
-    expect(head(container)).toHaveClass("blueprint");
-  });
-
-  it("drops the grid when grid is false", () => {
-    const { container } = render(
-      <PageHead tag="Register" caption="x" title="Work" grid={false} />
-    );
+    expect(head(container)).toHaveClass("page-head");
     expect(head(container)).not.toHaveClass("blueprint");
   });
 

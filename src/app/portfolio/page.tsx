@@ -25,7 +25,6 @@ export default function PortfolioPage() {
         tag="Register"
         caption={registerCaption()}
         title="Work"
-        grid={false}
         intro="Selected projects from Bitanga — real-time 3D, data visualization, immersive brand sites, and production web applications."
       />
       <section className="page-body" aria-label="Project register">
