@@ -4,8 +4,6 @@ export type Service = {
   tagline: string;
   description: string;
   deliverables: string[];
-  /** Icon key rendered by the ServiceCard (simple inline SVG switch). */
-  icon: "cube" | "code" | "spark" | "layers";
 };
 
 /** Services offered by the studio. */
@@ -22,7 +20,6 @@ export const services: Service[] = [
       "Performance budgets & 60fps tuning",
       "WebXR / AR explorations",
     ],
-    icon: "cube",
   },
   {
     slug: "web-engineering",
@@ -36,7 +33,6 @@ export const services: Service[] = [
       "API design & integrations",
       "Testing, CI/CD, and observability",
     ],
-    icon: "code",
   },
   {
     slug: "creative-direction",
@@ -50,7 +46,6 @@ export const services: Service[] = [
       "Prototyping & concept development",
       "Design systems & tokens",
     ],
-    icon: "spark",
   },
   {
     slug: "technical-solutions",
@@ -64,7 +59,55 @@ export const services: Service[] = [
       "Custom tooling & automation",
       "Audits & performance consulting",
     ],
-    icon: "layers",
+  },
+];
+
+export type Layer = {
+  name: string;
+  title: string;
+  items: string[];
+};
+
+/**
+ * The four layers of the Home hero stack, bottom to top
+ * (index 0 is the bottom slab).
+ */
+export const layers: Layer[] = [
+  {
+    name: "Delivery",
+    title: "Tests, CI and gates",
+    items: [
+      "Testing, CI/CD, and observability",
+      "Performance budgets & 60fps tuning",
+      "Audits & performance consulting",
+    ],
+  },
+  {
+    name: "Data",
+    title: "APIs, data and real-time sync",
+    items: [
+      "API design & integrations",
+      "Real-time & data-intensive systems",
+      "Custom tooling & automation",
+    ],
+  },
+  {
+    name: "Logic",
+    title: "Application logic in TypeScript",
+    items: [
+      "Next.js & TypeScript applications",
+      "Architecture & technical strategy",
+      "Custom GLSL shaders & post-processing",
+    ],
+  },
+  {
+    name: "Interface",
+    title: "Accessible interfaces and real-time 3D",
+    items: [
+      "Design systems & component libraries",
+      "Real-time 3D scenes & configurators",
+      "Motion & interaction design",
+    ],
   },
 ];
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { services, getService, process } from "./services";
+import { services, getService, process, layers } from "./services";
 
 describe("services data", () => {
   it("has unique slugs", () => {
@@ -13,11 +13,21 @@ describe("services data", () => {
     }
   });
 
-  it("every service has a known icon key", () => {
-    const valid = new Set(["cube", "code", "spark", "layers"]);
-    for (const service of services) {
-      expect(valid.has(service.icon)).toBe(true);
+});
+
+describe("layers", () => {
+  it("lists the four hero layers bottom to top, three items each", () => {
+    expect(layers.map((layer) => layer.name)).toEqual([
+      "Delivery",
+      "Data",
+      "Logic",
+      "Interface",
+    ]);
+    for (const layer of layers) {
+      expect(layer.title.length).toBeGreaterThan(0);
+      expect(layer.items).toHaveLength(3);
     }
+    expect(layers[1].title).toBe("APIs, data and real-time sync");
   });
 });
 
