@@ -71,3 +71,37 @@ export const services: Service[] = [
 export function getService(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);
 }
+
+export type ProcessStage = {
+  step: string;
+  title: string;
+  description: string;
+};
+
+/** How the studio works: the four stages shown on the Services page. */
+export const process: ProcessStage[] = [
+  {
+    step: "Stage 01",
+    title: "Discover",
+    description:
+      "We dig into your goals, users, and constraints to define what success looks like and where the hard problems are.",
+  },
+  {
+    step: "Stage 02",
+    title: "Design",
+    description:
+      "We prototype interactions and visuals early — validating the experience and the tech before committing.",
+  },
+  {
+    step: "Stage 03",
+    title: "Build",
+    description:
+      "We engineer production-grade, tested, accessible software with performance budgets baked in from day one.",
+  },
+  {
+    step: "Stage 04",
+    title: "Launch & evolve",
+    description:
+      "We ship, measure, and iterate — with observability and documentation so your team can run with it.",
+  },
+];
