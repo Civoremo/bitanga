@@ -38,6 +38,15 @@ describe("Footer", () => {
     );
   });
 
+  it("shows the logo beside the © line, hidden from assistive technology", () => {
+    const { container } = render(<Footer />);
+    const brand = container.querySelector(".footer-brand");
+    const logo = brand?.querySelector("svg.brand-logo");
+    expect(logo).toHaveClass("footer-logo");
+    expect(logo).toHaveAttribute("aria-hidden", "true");
+    expect(brand).toHaveTextContent(`© ${site.name}`);
+  });
+
   it("has no résumé button and no 'Built with' credit", () => {
     const { container } = render(<Footer />);
     const text = container.textContent ?? "";

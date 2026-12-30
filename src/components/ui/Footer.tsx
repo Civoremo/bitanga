@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { BrandLogo } from "./BrandLogo";
 
 const socialLinks = [
   { label: "GitHub", href: site.social.github },
@@ -8,7 +9,8 @@ const socialLinks = [
 
 /**
  * Contact footer on every page. It is dark in both themes, so it sets its
- * own focus and hover colours (`.site-footer` in `globals.css`).
+ * own focus and hover colours (`.site-footer` in `globals.css`), and the
+ * logo's line colour (white). The logo is decorative: the © line names it.
  * "Start a project" in the header links here via `#contact`.
  */
 export function Footer() {
@@ -29,7 +31,10 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; {site.name}</p>
+          <div className="footer-brand">
+            <BrandLogo className="footer-logo" />
+            <p>&copy; {site.name}</p>
+          </div>
           <ul className="footer-social" aria-label="Social">
             {socialLinks.map((link) => (
               <li key={link.label}>
