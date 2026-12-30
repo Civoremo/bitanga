@@ -1,9 +1,9 @@
 /** Global site metadata and navigation, kept in one place for reuse. */
 export const site = {
   name: "Bitanga",
-  tagline: "Creative engineering studio",
+  tagline: "Software engineering studio",
   description:
-    "Bitanga is a creative engineering studio crafting immersive, high-performance web experiences — blending design, real-time 3D, and robust technical solutions.",
+    "We spec, design and build software your team can run with. Every project starts as a written spec, is designed and tested against it, and ships with the docs and checks your team needs to keep going after launch.",
   url: "https://bitanga.studio",
   email: "hello@bitanga.studio",
   social: {

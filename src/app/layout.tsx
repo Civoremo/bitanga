@@ -14,13 +14,14 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: [
-    "creative studio",
-    "WebGL",
-    "Three.js",
+    "software engineering studio",
+    "spec-driven development",
     "Next.js",
-    "interactive 3D",
+    "TypeScript",
+    "React",
+    "accessibility",
+    "design systems",
     "web engineering",
-    "portfolio",
   ],
   authors: [{ name: site.name }],
   openGraph: {
@@ -39,8 +40,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#070b14" },
+    { media: "(prefers-color-scheme: light)", color: "#edf0f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1014" },
   ],
 };
 
@@ -51,10 +52,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={fontVariables}>
       <body className="min-h-dvh font-sans antialiased">
         <Providers>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-foreground"
-          >
+          <a href="#main" className="skip-link">
             Skip to content
           </a>
           <div className="flex min-h-dvh flex-col">
