@@ -13,8 +13,9 @@ What it does:
      layers by colour: the orange "Bit" outline, the white "anga" outline and
      the orange "Game Studio" tagline. Faint anti-aliasing pixels (alpha
      <= 128) around "anga" are dropped. By default "Bit" is filled solid
-     orange (same colour as "Studio") and "anga" is filled solid (black on
-     light backgrounds, white on dark ones); both keep their counters open.
+     orange (same colour as "Studio") and "anga" is filled solid (slate
+     #334155 on light backgrounds, white on dark ones); both keep their
+     counters open.
      --bit-outline and --anga outline bring back the outlined styles.
   2. Drops "Game" and widens "Studio" in vector space after tracing, so it
      spans the width "Game Studio" used to span (x 1582 to 3113 on the
@@ -43,6 +44,7 @@ from PIL import Image, ImageDraw
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 
 ORANGE = "#FF6600"
+SLATE = "#334155"  # "anga" on light backgrounds: a soft slate, not pure black
 TITLE = "Bitanga Studio"
 
 # Master-grid measurements (see docs/specs/brand-logo.md).
@@ -371,16 +373,16 @@ def main() -> int:
     mark_vb = view_box(b_outline.getbbox(), pad=24, ratio=1)
     full_vb = view_box(full_box)
 
-    # "Bit" outline follows the theme like "anga": black on light, white on dark.
+    # The optional "Bit" outline follows "anga": slate on light, white on dark.
     def bit_layers_for(line):
         return [(ORANGE, bit_d)] + ([(line, bit_ring_d)] if ring else [])
 
-    light_bit, dark_bit = bit_layers_for("#000000"), bit_layers_for("#FFFFFF")
-    b_layers = [(ORANGE, b_d)] + ([("#000000", b_ring_d)] if ring else [])
+    light_bit, dark_bit = bit_layers_for(SLATE), bit_layers_for("#FFFFFF")
+    b_layers = [(ORANGE, b_d)] + ([(SLATE, b_ring_d)] if ring else [])
 
     print("writing ...")
     write("public/brand/bitanga-studio-light.svg",
-          svg_doc(full_vb, [*light_bit, ("#000000", anga_d), (ORANGE, studio_d)]))
+          svg_doc(full_vb, [*light_bit, (SLATE, anga_d), (ORANGE, studio_d)]))
     write("public/brand/bitanga-studio-dark.svg",
           svg_doc(full_vb, [*dark_bit, ("#FFFFFF", anga_d), (ORANGE, studio_d)]))
     write("public/brand/bitanga-studio-splash.svg",
@@ -404,7 +406,7 @@ def main() -> int:
         f'/** "Bit" ({args.bit}): orange. */\nexport const BIT_PATH =\n  "{bit_d}";\n\n'
         f'/** Optional outline around "Bit" (--bit-outline): --logo-line. Empty when off. */\n'
         f'export const BIT_OUTLINE_PATH =\n  "{bit_ring_d or ""}";\n\n'
-        f'/** "anga" ({args.anga}): black in light theme, white in dark (--logo-line). */\n'
+        f'/** "anga" ({args.anga}): slate in light theme, white in dark (--logo-line). */\n'
         f'export const ANGA_PATH =\n  "{anga_d}";\n\n'
         f'/** "Studio": orange. */\nexport const STUDIO_PATH =\n  "{studio_d}";\n'
     ))

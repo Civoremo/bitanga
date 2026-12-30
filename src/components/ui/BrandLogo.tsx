@@ -18,7 +18,7 @@ type BrandLogoProps = {
  * `tools/brand/build_logo.py`.
  *
  * "Bit" and "Studio" are solid orange (`--logo-orange`). "anga" (and the
- * optional outline around "Bit", off by default) uses `--logo-line`: black
+ * optional outline around "Bit", off by default) uses `--logo-line`: slate
  * in the light theme, white in the dark theme. Being inline, it follows the
  * theme with no second image request and no flash. Styles are in
  * `globals.css` (`.brand-logo*`).

@@ -35,9 +35,10 @@ async function onBackground(svg, w, h, box) {
 }
 
 async function main() {
-  // The mark has a black outline for light backgrounds; use white here.
+  // If the mark has the optional slate outline (for light backgrounds),
+  // use white here.
   const mark = read("public/brand/bitanga-mark.svg").replace(
-    /fill="#000000"/g,
+    /fill="#334155"/g,
     'fill="#FFFFFF"'
   );
   await (await onBackground(mark, 180, 180, [140, 140])).toFile(

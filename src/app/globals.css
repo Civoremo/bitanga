@@ -31,7 +31,7 @@
 
     /* Brand logo (BrandLogo.tsx): orange "Bit" and "Studio", themed "anga". */
     --logo-orange: #ff6600;
-    --logo-line: #000000;
+    --logo-line: #334155; /* slate, softer than black */
   }
 
   .dark {
