@@ -17,10 +17,11 @@ type BrandLogoProps = {
  * Inline Bitanga Studio logo, traced from the master artwork by
  * `tools/brand/build_logo.py`.
  *
- * "Bit" and "Studio" are orange (`--logo-orange`). The outline around "Bit"
- * and the "anga" outline use `--logo-line`: black in the light theme, white
- * in the dark theme. Being inline, it follows the theme with no second image
- * request and no flash. Styles are in `globals.css` (`.brand-logo*`).
+ * "Bit" and "Studio" are solid orange (`--logo-orange`). "anga" (and the
+ * optional outline around "Bit", off by default) uses `--logo-line`: black
+ * in the light theme, white in the dark theme. Being inline, it follows the
+ * theme with no second image request and no flash. Styles are in
+ * `globals.css` (`.brand-logo*`).
  *
  * Without `title` it is hidden from assistive technology, so the element
  * around it (a link, say) must carry the name.

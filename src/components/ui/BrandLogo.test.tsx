@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { BrandLogo } from "./BrandLogo";
-import { BRAND_VIEWBOX } from "./brandLogoPaths";
+import { BIT_OUTLINE_PATH, BRAND_VIEWBOX } from "./brandLogoPaths";
 
 describe("BrandLogo", () => {
   it("is hidden from assistive technology without a title", () => {
@@ -26,9 +26,12 @@ describe("BrandLogo", () => {
     expect(svg).toHaveAttribute("viewBox", BRAND_VIEWBOX);
     expect(svg).toHaveClass("brand-logo", "extra");
     expect(svg).toHaveAttribute("focusable", "false");
-    // "Bit" and "Studio" in orange; "Bit" outline and "anga" in the line colour.
+    // "Bit" and "Studio" in orange; "anga" (and the optional "Bit" outline)
+    // in the themed line colour.
     expect(container.querySelectorAll("path.brand-logo-orange")).toHaveLength(2);
-    expect(container.querySelectorAll("path.brand-logo-line")).toHaveLength(2);
+    expect(container.querySelectorAll("path.brand-logo-line")).toHaveLength(
+      BIT_OUTLINE_PATH ? 2 : 1
+    );
     for (const path of container.querySelectorAll("path")) {
       expect(path.getAttribute("d")).toMatch(/^M/);
     }
