@@ -28,6 +28,10 @@
     --edge: #5b636d;
     --amber: #f59e0b;
     --amber-ink: #78350f; /* 7.93:1 on --paper, 8.61:1 on --panel */
+
+    /* Brand logo (BrandLogo.tsx): orange letters, themed outlines. */
+    --logo-orange: #ff6600;
+    --logo-line: #000000;
   }
 
   .dark {
@@ -50,6 +54,8 @@
     --edge: #8a939e;
     --amber: #fbbf24;
     --amber-ink: #fbbf24;
+
+    --logo-line: #ffffff;
   }
 
   html {
@@ -353,31 +359,21 @@
     text-decoration: none;
   }
 
-  .nav-mark {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
+  /* Brand logo (BrandLogo.tsx). Sized by height; width follows the viewBox. */
+  .brand-logo {
+    display: block;
+    width: auto;
     flex: none;
-    border: 2px solid var(--ink);
-    border-radius: 4px;
+  }
+  .brand-logo-orange {
+    fill: var(--logo-orange);
+  }
+  .brand-logo-line {
+    fill: var(--logo-line);
   }
 
-  .nav-mark-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--amber);
-    box-shadow: 0 0 0 1.5px var(--ink);
-  }
-
-  .nav-brand-name {
-    font-family: var(--font-display), system-ui, sans-serif;
-    font-weight: 700;
-    font-size: 19px;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+  .nav-logo {
+    height: 44px;
   }
 
   .nav-links {
@@ -519,8 +515,9 @@
   }
 
   @media (forced-colors: active) {
-    .nav-mark-dot {
-      background: CanvasText;
+    .brand-logo-orange,
+    .brand-logo-line {
+      fill: CanvasText;
     }
   }
 }
@@ -1236,6 +1233,16 @@
   }
   .footer-bottom p {
     margin: 0;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer-logo {
+    /* The footer is dark in both themes. */
+    --logo-line: #ffffff;
+    height: 32px;
   }
   .footer-social {
     display: flex;

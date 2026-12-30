@@ -54,6 +54,16 @@ describe("Navbar", () => {
     expect(brand).toHaveAttribute("href", "/");
   });
 
+  it("shows the logo in place of the text wordmark", () => {
+    renderNavbar();
+    const brand = screen.getByRole("link", { name: "Bitanga" });
+    const logo = brand.querySelector("svg.brand-logo");
+    expect(logo).toHaveClass("nav-logo");
+    // The link carries the name; the logo itself is decorative.
+    expect(logo).toHaveAttribute("aria-hidden", "true");
+    expect(brand.textContent).toBe("");
+  });
+
   it("places the theme selector in the nav between the links and the CTA", () => {
     renderNavbar();
     const nav = screen.getByRole("navigation", { name: "Primary" });

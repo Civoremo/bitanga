@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navItems, site } from "@/lib/site";
 import { clamp01, useScrollVars } from "@/hooks/useScrollVars";
+import { BrandLogo } from "./BrandLogo";
 import { ThemeSelector } from "./ThemeSelector";
 
 /**
@@ -59,11 +60,13 @@ export function Navbar() {
   return (
     <header className="site-header">
       <nav className="site-nav" aria-label="Primary">
-        <Link href="/" className="nav-brand" onClick={() => setOpen(false)}>
-          <span className="nav-mark" aria-hidden="true">
-            <span className="nav-mark-dot" />
-          </span>
-          <span className="nav-brand-name">{site.name}</span>
+        <Link
+          href="/"
+          className="nav-brand"
+          aria-label={site.name}
+          onClick={() => setOpen(false)}
+        >
+          <BrandLogo className="nav-logo" />
         </Link>
 
         <div className="nav-links">
