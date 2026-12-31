@@ -1,12 +1,11 @@
 # Bitanga
 
-A creative engineering studio portfolio — a canvas-heavy, interactive site that showcases both creative and technical expertise. Built with Next.js, TypeScript, and Three.js.
+A software engineering studio site. Built with Next.js and TypeScript.
 
 ## Stack
 
-- **Framework:** [Next.js](https://nextjs.org) (App Router) + React 18
+- **Framework:** [Next.js](https://nextjs.org) (App Router) + React 19
 - **Language:** TypeScript (strict)
-- **3D / Canvas:** [Three.js](https://threejs.org) via [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber) & [@react-three/drei](https://github.com/pmndrs/drei)
 - **Styling:** Tailwind CSS with CSS-variable design tokens
 - **Theming:** Light/dark/system via [next-themes](https://github.com/pacocoursey/next-themes)
 - **Fonts:** `next/font` — Space Grotesk (display), Inter (sans), JetBrains Mono (mono)
@@ -42,22 +41,20 @@ Open [http://localhost:3000](http://localhost:3000).
 src/
   app/                 # App Router routes
     layout.tsx         # Root layout: fonts, theme provider, nav, footer
-    page.tsx           # Home (canvas-heavy hero + previews)
-    portfolio/         # Work / portfolio page
+    page.tsx           # Home
     services/          # Services offered page
+    robots.ts          # robots.txt
+    sitemap.ts         # sitemap.xml
     globals.css        # Theme tokens + base styles
   components/
-    three/             # React Three Fiber scene + canvas (client, lazy-loaded)
-    ui/                # Navbar, Footer, cards, theme toggle, primitives
+    ui/                # Navbar, Footer, theme toggle, primitives
   hooks/               # Reusable client hooks (e.g. prefers-reduced-motion)
-  lib/                 # Data (projects, services), site config, fonts, utils
+  lib/                 # Services, site config, fonts, utils
 ```
 
 ## Notes
 
-- The hero WebGL canvas is lazy-loaded client-side (`next/dynamic`, `ssr: false`)
-  so the 3D bundle stays out of the initial payload.
-- Motion respects `prefers-reduced-motion`: animations and auto-rotation are
-  disabled for users who opt out.
+- Motion respects `prefers-reduced-motion`.
 - Design tokens live as HSL CSS variables in `globals.css` and are consumed by
   Tailwind, so theming stays centralized.
+- Former `/portfolio` URLs redirect to the home page.

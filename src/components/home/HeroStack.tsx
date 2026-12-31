@@ -12,10 +12,10 @@ type Props = {
 };
 
 const captions = [
-  "Vitest · CI · gates",
-  "APIs · WebSockets",
-  "TypeScript",
-  "React · Three.js",
+  "Deploy · Audit",
+  "Automate · Integrate",
+  "Specs · Features",
+  "Design · Tokens",
 ];
 
 const codeBars = [62, 44, 78, 36, 58, 30];

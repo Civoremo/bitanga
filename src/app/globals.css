@@ -1149,7 +1149,7 @@
     color: var(--mink);
   }
 
-  /* ---- Contact footer (always dark) ---- */
+  /* ---- Site footer (always dark) ---- */
   .site-footer {
     /* Local tokens: the footer is dark in both themes. */
     --focus: #c4b5fd;
@@ -1161,10 +1161,9 @@
   .footer-inner {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 72px 32px 40px;
+    padding: 32px;
     display: flex;
     flex-direction: column;
-    gap: 48px;
   }
   .footer-top {
     display: flex;
@@ -1223,8 +1222,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    padding-top: 24px;
-    border-top: 1px solid #2c333b;
+    padding-top: 0;
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 12px;
     letter-spacing: 0.08em;
@@ -1233,6 +1231,10 @@
   }
   .footer-bottom p {
     margin: 0;
+  }
+  .footer-copy-line {
+    text-transform: none;
+    letter-spacing: 0.02em;
   }
   .footer-brand {
     display: flex;
@@ -1292,7 +1294,7 @@
       font-size: 30px;
     }
     .footer-inner {
-      padding: 56px 16px 40px;
+      padding: 28px 16px;
     }
     .project-visual-initials {
       font-size: 64px;

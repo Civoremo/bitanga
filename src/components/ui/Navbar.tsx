@@ -84,7 +84,7 @@ export function Navbar() {
 
         <div className="nav-cluster">
           <ThemeSelector size="default" legend="hidden" />
-          <a href="#contact" className="nav-cta">
+          <a href={site.social.linkedin} className="nav-cta">
             Start a project
           </a>
         </div>
@@ -133,7 +133,7 @@ export function Navbar() {
           </div>
           <ThemeSelector size="large" legend="visible" />
           <a
-            href="#contact"
+            href={site.social.linkedin}
             className="nav-cta nav-cta-block"
             onClick={() => setOpen(false)}
           >

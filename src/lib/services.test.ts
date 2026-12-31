@@ -13,6 +13,18 @@ describe("services data", () => {
     }
   });
 
+  it("lists the seven production services in order", () => {
+    expect(services.map((service) => service.title)).toEqual([
+      "Design",
+      "Specs",
+      "Features",
+      "AI automation",
+      "Deployments",
+      "Security",
+      "Audits",
+    ]);
+  });
+
 });
 
 describe("layers", () => {
@@ -27,7 +39,12 @@ describe("layers", () => {
       expect(layer.title.length).toBeGreaterThan(0);
       expect(layer.items).toHaveLength(3);
     }
-    expect(layers[1].title).toBe("APIs, data and real-time sync");
+    expect(layers[1].title).toBe("Automation, integrations and tooling");
+    expect(layers[1].items).toEqual([
+      "AI automation",
+      "Integrations",
+      "Operational tooling",
+    ]);
   });
 });
 

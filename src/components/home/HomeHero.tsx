@@ -62,7 +62,7 @@ export function HomeHero() {
             keep going after launch.
           </p>
           <div className="hero-actions">
-            <a href="#contact" className="hero-btn hero-btn-primary">
+            <a href={site.social.linkedin} className="hero-btn hero-btn-primary">
               Start a project
             </a>
             <a href="#story" className="hero-btn hero-btn-secondary">

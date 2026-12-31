@@ -22,6 +22,10 @@ export const metadata: Metadata = {
     "accessibility",
     "design systems",
     "web engineering",
+    "AI automation",
+    "deployments",
+    "security",
+    "audits",
   ],
   authors: [{ name: site.name }],
   openGraph: {

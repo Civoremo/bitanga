@@ -3,10 +3,10 @@ import { manifestoLines, stackItems, storyChapters, teamPoints } from "./home";
 import { site } from "./site";
 
 describe("home data", () => {
-  it("lists the 14 stack items in order", () => {
-    expect(stackItems).toHaveLength(14);
+  it("lists the 12 stack items in order", () => {
+    expect(stackItems).toHaveLength(12);
     expect(stackItems[0]).toBe("Next.js");
-    expect(stackItems[13]).toBe("Performance budgets");
+    expect(stackItems[11]).toBe("Audits");
     expect(new Set(stackItems).size).toBe(stackItems.length);
   });
 

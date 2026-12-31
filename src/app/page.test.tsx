@@ -7,6 +7,7 @@ import HomePage from "./page";
 import { metadata } from "./layout";
 import { stackItems, storyChapters, teamPoints } from "@/lib/home";
 import { layers } from "@/lib/services";
+import { site } from "@/lib/site";
 
 // layout.tsx loads next/font, which only works inside the Next build.
 vi.mock("@/lib/fonts", () => ({ fontVariables: "" }));
@@ -42,12 +43,12 @@ describe("Home page", () => {
     expect(headings[0].querySelector("[aria-hidden]")).toBeNull();
   });
 
-  it("links the hero calls to action to #contact and #story", () => {
+  it("links the hero calls to action to LinkedIn and #story", () => {
     render(<HomePage />);
     const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
     expect(
       within(hero).getByRole("link", { name: "Start a project" })
-    ).toHaveAttribute("href", "#contact");
+    ).toHaveAttribute("href", site.social.linkedin);
     expect(
       within(hero).getByRole("link", { name: /See how a project gets built/ })
     ).toHaveAttribute("href", "#story");
@@ -80,7 +81,7 @@ describe("Home page", () => {
     expect(data).toBeChecked();
     expect(within(card).getByText("02 · Data")).toBeInTheDocument();
     expect(
-      within(card).getByText("APIs, data and real-time sync")
+      within(card).getByText("Automation, integrations and tooling")
     ).toBeInTheDocument();
     const items = within(card).getAllByRole("listitem");
     expect(items.map((li) => li.textContent)).toEqual(layers[1].items);
@@ -110,7 +111,7 @@ describe("Home page", () => {
     expect(
       within(region).getByText(`Stack: ${stackItems.join(", ")}.`)
     ).toHaveClass("sr-only");
-    expect(stackItems).toHaveLength(14);
+    expect(stackItems).toHaveLength(12);
 
     const pause = within(region).getByRole("button", {
       name: "Pause stack ticker",
@@ -165,7 +166,7 @@ describe("Home page", () => {
     ).toBeInTheDocument();
   });
 
-  it("places the story and Selected work between the manifesto and team", () => {
+  it("places the story between the manifesto and team", () => {
     const { container } = render(<HomePage />);
     const names = Array.from(container.querySelectorAll("section")).map(
       (s) =>
@@ -179,7 +180,6 @@ describe("Home page", () => {
       "Stack",
       "How we think",
       "Follow one feature from a spec to production",
-      "Projects that blend craft and engineering",
       "A project your team understands, and can keep building",
     ]);
   });
@@ -206,10 +206,14 @@ describe("Home page", () => {
     ).toEqual(storyChapters.map((c) => c.title));
   });
 
-  it("lists all six projects in Selected work", () => {
+  it("does not render Selected work or a project list", () => {
     render(<HomePage />);
-    const list = screen.getByRole("list", { name: "Projects" });
-    expect(within(list).getAllByRole("button")).toHaveLength(6);
+    expect(
+      screen.queryByRole("heading", {
+        name: "Projects that blend craft and engineering",
+      })
+    ).toBeNull();
+    expect(screen.queryByRole("list", { name: "Projects" })).toBeNull();
   });
 
   it("registers no pointer move or enter listeners", () => {

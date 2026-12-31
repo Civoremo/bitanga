@@ -4,38 +4,29 @@ import { Footer } from "./Footer";
 import { site } from "@/lib/site";
 
 describe("Footer", () => {
-  it("is the #contact landmark with the contact heading", () => {
+  it("is a contentinfo landmark without a contact heading or email", () => {
     render(<Footer />);
     const footer = screen.getByRole("contentinfo");
-    expect(footer).toHaveAttribute("id", "contact");
+    expect(footer).not.toHaveAttribute("id", "contact");
+    expect(screen.queryByRole("heading", { name: /hiring|project/i })).toBeNull();
+    expect(screen.queryByRole("link", { name: /@/ })).toBeNull();
+    expect(footer.innerHTML).not.toMatch(/mailto:/i);
+    expect(footer.textContent).not.toMatch(/hello@|contact@/i);
+  });
+
+  it("links to both GitHub profiles and LinkedIn", () => {
+    render(<Footer />);
     expect(
-      screen.getByRole("heading", {
-        level: 2,
-        name: "Hiring, or have a project in mind?",
-      })
-    ).toBeInTheDocument();
-  });
-
-  it("links to the studio inbox by its address", () => {
-    render(<Footer />);
-    const email = screen.getByRole("link", { name: site.email });
-    expect(email).toHaveAttribute("href", `mailto:${site.email}`);
-  });
-
-  it("links to GitHub, LinkedIn and X", () => {
-    render(<Footer />);
-    expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
-      "href",
-      site.social.github
-    );
+      screen.getByRole("link", { name: "GitHub (Civoremo)" })
+    ).toHaveAttribute("href", "https://github.com/Civoremo/");
+    expect(
+      screen.getByRole("link", { name: "GitHub (aerosticks)" })
+    ).toHaveAttribute("href", "https://github.com/aerosticks");
     expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
       "href",
       site.social.linkedin
     );
-    expect(screen.getByRole("link", { name: "X" })).toHaveAttribute(
-      "href",
-      site.social.x
-    );
+    expect(screen.queryByRole("link", { name: "X" })).toBeNull();
   });
 
   it("shows the logo beside the © line, hidden from assistive technology", () => {
@@ -44,7 +35,8 @@ describe("Footer", () => {
     const logo = brand?.querySelector("svg.brand-logo");
     expect(logo).toHaveClass("footer-logo");
     expect(logo).toHaveAttribute("aria-hidden", "true");
-    expect(brand).toHaveTextContent(`© ${site.name}`);
+    expect(site.legalName).toBe("Bitanga Studio LLC");
+    expect(brand).toHaveTextContent("© Bitanga Studio LLC");
   });
 
   it("has no résumé button and no 'Built with' credit", () => {
@@ -52,6 +44,6 @@ describe("Footer", () => {
     const text = container.textContent ?? "";
     expect(text).not.toMatch(/r[ée]sum[ée]/i);
     expect(text).not.toMatch(/built with/i);
-    expect(text).toContain(`© ${site.name}`);
+    expect(text).toContain(`© ${site.legalName}`);
   });
 });

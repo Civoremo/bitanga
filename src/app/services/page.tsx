@@ -5,7 +5,7 @@ import { process as stages, services } from "@/lib/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Services offered by Bitanga — interactive 3D & WebGL, web engineering, creative direction, and bespoke technical solutions.",
+    "Services offered by Bitanga — design, specs, features, AI automation, deployments, security, and audits.",
 };
 
 function moduleCode(index: number) {
@@ -21,7 +21,7 @@ export default function ServicesPage() {
         tag="Catalogue"
         caption={`${countWord(services.length)} ${noun}`}
         title="Services"
-        intro="We partner across the full lifecycle — strategy, design, and engineering — to ship experiences that stand out and stand up in production."
+        intro="Design, specs, features, AI automation, deployments, security, and audits — written down, built, and handed over so your team can keep going."
       />
 
       <section className="modules" aria-label="Service modules">

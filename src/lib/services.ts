@@ -9,55 +9,94 @@ export type Service = {
 /** Services offered by the studio. */
 export const services: Service[] = [
   {
-    slug: "interactive-3d",
-    title: "Interactive 3D & WebGL",
-    tagline: "Real-time experiences in the browser",
+    slug: "design",
+    title: "Design",
+    tagline: "Interfaces people can use",
     description:
-      "Product configurators, immersive brand sites, and data-driven 3D — built with Three.js and React Three Fiber, tuned for performance on every device.",
+      "Layout, interaction, and visual design for the product the spec describes, checked for contrast, keyboard use, and the states a real user hits.",
     deliverables: [
-      "Real-time 3D scenes & configurators",
-      "Custom GLSL shaders & post-processing",
-      "Performance budgets & 60fps tuning",
-      "WebXR / AR explorations",
+      "Interface design",
+      "Design tokens",
+      "Accessible states",
+      "Prototype review",
     ],
   },
   {
-    slug: "web-engineering",
-    title: "Web Engineering",
-    tagline: "Fast, accessible, production-grade apps",
+    slug: "specs",
+    title: "Specs",
+    tagline: "Written scope before code",
     description:
-      "Full-stack applications built on Next.js and TypeScript with a focus on accessibility, SEO, and maintainability — from prototype to scale.",
+      "Goals, behaviour, and acceptance checks written down so the build starts from an agreed spec instead of a guess.",
     deliverables: [
-      "Next.js & TypeScript applications",
-      "Design systems & component libraries",
-      "API design & integrations",
-      "Testing, CI/CD, and observability",
+      "Feature specs",
+      "Acceptance checks",
+      "Open-question log",
+      "Scope review",
     ],
   },
   {
-    slug: "creative-direction",
-    title: "Creative Direction",
-    tagline: "Design that moves",
+    slug: "features",
+    title: "Features",
+    tagline: "Product work from spec to ship",
     description:
-      "Art direction, motion design, and interaction design that give brands a distinctive, memorable presence without sacrificing usability.",
+      "Implementation of agreed features with tests that map to the spec, so each change is reviewable and stays maintainable.",
     deliverables: [
-      "Art direction & visual identity",
-      "Motion & interaction design",
-      "Prototyping & concept development",
-      "Design systems & tokens",
+      "Feature delivery",
+      "Typed application code",
+      "Tests per acceptance check",
+      "Reviewable pull requests",
     ],
   },
   {
-    slug: "technical-solutions",
-    title: "Technical Solutions",
-    tagline: "Hard problems, solved",
+    slug: "ai-automation",
+    title: "AI automation",
+    tagline: "Useful automation with a human check",
     description:
-      "When off-the-shelf won't cut it, we architect bespoke solutions — from real-time data pipelines to custom rendering engines and tooling.",
+      "Workflows that use models or scripts to save repeated work, with clear limits, logging, and a person still able to review the result.",
     deliverables: [
-      "Architecture & technical strategy",
-      "Real-time & data-intensive systems",
-      "Custom tooling & automation",
-      "Audits & performance consulting",
+      "Workflow automation",
+      "Model-assisted tools",
+      "Guardrails and review steps",
+      "Runbooks",
+    ],
+  },
+  {
+    slug: "deployments",
+    title: "Deployments",
+    tagline: "Releases a team can repeat",
+    description:
+      "Build, preview, and production deploys with the checks and notes needed to ship again without tribal knowledge.",
+    deliverables: [
+      "CI/CD pipelines",
+      "Preview environments",
+      "Release notes",
+      "Rollback steps",
+    ],
+  },
+  {
+    slug: "security",
+    title: "Security",
+    tagline: "Safer defaults in the product",
+    description:
+      "Practical hardening for auth, secrets, headers, and dependencies, with findings written down instead of left in chat.",
+    deliverables: [
+      "Threat notes",
+      "Secret handling",
+      "Dependency review",
+      "Header and auth checks",
+    ],
+  },
+  {
+    slug: "audits",
+    title: "Audits",
+    tagline: "An honest look at the current system",
+    description:
+      "A structured review of accessibility, security, performance, or code quality, with a ranked list of what to fix first.",
+    deliverables: [
+      "Accessibility audit",
+      "Security audit",
+      "Performance audit",
+      "Prioritised findings",
     ],
   },
 ];
@@ -75,39 +114,23 @@ export type Layer = {
 export const layers: Layer[] = [
   {
     name: "Delivery",
-    title: "Tests, CI and gates",
-    items: [
-      "Testing, CI/CD, and observability",
-      "Performance budgets & 60fps tuning",
-      "Audits & performance consulting",
-    ],
+    title: "Deployments, security and audits",
+    items: ["Deployments", "Security", "Audits"],
   },
   {
     name: "Data",
-    title: "APIs, data and real-time sync",
-    items: [
-      "API design & integrations",
-      "Real-time & data-intensive systems",
-      "Custom tooling & automation",
-    ],
+    title: "Automation, integrations and tooling",
+    items: ["AI automation", "Integrations", "Operational tooling"],
   },
   {
     name: "Logic",
-    title: "Application logic in TypeScript",
-    items: [
-      "Next.js & TypeScript applications",
-      "Architecture & technical strategy",
-      "Custom GLSL shaders & post-processing",
-    ],
+    title: "Specs and features in typed code",
+    items: ["Specs", "Features", "Typed application code"],
   },
   {
     name: "Interface",
-    title: "Accessible interfaces and real-time 3D",
-    items: [
-      "Design systems & component libraries",
-      "Real-time 3D scenes & configurators",
-      "Motion & interaction design",
-    ],
+    title: "Design that people can use",
+    items: ["Design", "Accessible states", "Design tokens"],
   },
 ];
 

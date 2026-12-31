@@ -3,7 +3,7 @@ import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ThemeProvider } from "next-themes";
 import { Navbar } from "./Navbar";
-import { navItems } from "@/lib/site";
+import { navItems, site } from "@/lib/site";
 
 // Navbar reads the current path to mark the active link.
 const nav = vi.hoisted(() => ({ pathname: "/" }));
@@ -75,7 +75,7 @@ describe("Navbar", () => {
 
     expect(precedes(lastLink, selector)).toBe(true);
     expect(precedes(selector, cta)).toBe(true);
-    expect(cta).toHaveAttribute("href", "#contact");
+    expect(cta).toHaveAttribute("href", site.social.linkedin);
 
     // No theme control outside the header.
     const header = screen.getByRole("banner");
@@ -115,7 +115,7 @@ describe("Navbar", () => {
     ]);
     const group = within(menu).getByRole("group", { name: "Theme" });
     const cta = within(menu).getByRole("link", { name: "Start a project" });
-    expect(cta).toHaveAttribute("href", "#contact");
+    expect(cta).toHaveAttribute("href", site.social.linkedin);
 
     expect(precedes(links[navItems.length - 1], group)).toBe(true);
     expect(precedes(group, cta)).toBe(true);
@@ -135,7 +135,7 @@ describe("Navbar", () => {
 
     // jsdom cannot navigate; stop the real navigation but keep React handlers.
     menu.addEventListener("click", (event) => event.preventDefault());
-    await user.click(within(menu).getByRole("link", { name: "Work" }));
+    await user.click(within(menu).getByRole("link", { name: "Services" }));
     expect(container.querySelector("#mobile-menu")).toBeNull();
     expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
@@ -152,7 +152,7 @@ describe("Navbar", () => {
 
     it("closes the menu from a link and returns focus to the menu button", async () => {
       const { user, toggle, menu, container } = await openMenu();
-      within(menu).getByRole("link", { name: "Work" }).focus();
+      within(menu).getByRole("link", { name: "Services" }).focus();
       await user.keyboard("{Escape}");
       expect(container.querySelector("#mobile-menu")).toBeNull();
       expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -207,12 +207,12 @@ describe("Navbar", () => {
   });
 
   it("does not render the scroll-progress bar on other pages", () => {
-    nav.pathname = "/portfolio";
+    nav.pathname = "/services";
     renderNavbar();
     expect(screen.queryByTestId("scroll-progress")).toBeNull();
   });
 
-  it("points both Start a project links at the contact footer and closes the menu", async () => {
+  it("points both Start a project links at LinkedIn and closes the menu", async () => {
     const user = userEvent.setup();
     const { container } = renderNavbar();
     await user.click(screen.getByRole("button", { name: /toggle menu/i }));
@@ -220,10 +220,11 @@ describe("Navbar", () => {
     const ctas = screen.getAllByRole("link", { name: "Start a project" });
     expect(ctas).toHaveLength(2);
     for (const cta of ctas) {
-      expect(cta).toHaveAttribute("href", "#contact");
+      expect(cta).toHaveAttribute("href", site.social.linkedin);
     }
 
     const menu = container.querySelector("#mobile-menu") as HTMLElement;
+    menu.addEventListener("click", (event) => event.preventDefault());
     await user.click(within(menu).getByRole("link", { name: "Start a project" }));
     expect(container.querySelector("#mobile-menu")).toBeNull();
   });
